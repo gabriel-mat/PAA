@@ -55,36 +55,46 @@ def unirSilhuetas(s1: Silhueta, s2: Silhueta) -> Silhueta:
     # Recebe duas silhuetas e devolve sua união,
     # considerando, em cada posição, a maior das alturas dos dois contornos
 
-    i = j = 0
-    s3 = Silhueta()
-    hs1 = hs2 = 0
+    i = j = 0           # índice que percorre os pontos de s1 e s2
+    s3 = Silhueta()     # silhueta resultante
+    hs1 = hs2 = 0       # altura atual da s1 e s2
     ultimo = [-1, -1]
     atual = [-1, -1]
 
-    while True:
-        if i >= s1.qtd() and j >= s2.qtd():
+    while True: # continua enquanto houver pontos em alguma das silhuetas
+        if (i >= s1.qtd() and j >= s2.qtd()):
             break
 
-        if(j >= s2.qtd() or (i < s1.qtd() and s1.pares[i][0] < s2.pares[j][0])):
-            atual[0] = s1.pares[i][0]
-            hs1 = s1.pares[i][1]
-            i += 1
-        elif(i >= s1.qtd() or s1.pares[i][0] > s2.pares[j][0]):
-            atual[0] = s2.pares[j][0]
-            hs2 = s2.pares[j][1]
-            j += 1
+        # Escolha do x de atual (e atualização das alturas atuais):
+
+        # quando s2 já acabou OU (s1 ainda tem pontos E seu próximo x é menor que o próximo x de s2)
+        if (j >= s2.qtd() or (i < s1.qtd() and s1.pares[i][0] < s2.pares[j][0])):
+            atual[0] = s1.pares[i][0]  # atualiza o atual com esse x de s1
+            hs1 = s1.pares[i][1]       # e o h atual com o h de s1
+            i += 1           # avança o índice i
+
+        # quando s1 já acabou OU o próximo x de s2 é o menor
+        elif (i >= s1.qtd() or s1.pares[i][0] > s2.pares[j][0]):
+            atual[0] = s2.pares[j][0]  # atualiza o atual com esse x de s2
+            hs2 = s2.pares[j][1]       # e o h atual com o h de s2
+            j += 1           # avança o índice j
+
+        # se não, as duas silhuetas tem o mesmo x (mudam de altura na mesma coordenada)
         else:
-            atual[0] = s1.pares[i][0]
-            hs1 = s1.pares[i][1]
-            hs2 = s2.pares[j][1]
-            i += 1
+            atual[0] = s1.pares[i][0]  # atual recebe o x de s1 (que é o mesmo de s2)
+            hs1 = s1.pares[i][1]       # atualiza h atual de s1 e de s2
+            hs2 = s2.pares[j][1]       
+            i += 1                     # avança os índices
             j += 1
 
-        atual[1] = max(hs1, hs2)
+        # Escolha da altura do atual: maior entre as alturas atuais das silhuetas
+        atual[1] = max(hs1, hs2)       
 
+        # Só adiciona o ponto quando a altura do atual é diferente do último ponto adicionado 
+        # (ou seja, quando ocorre uma mudança de altura)
         if atual[1] != ultimo[1]:
-            s3.add(tuple(atual)) # adiciona o ponto atual como uma tupla ( , )
-            ultimo = atual.copy()
+            s3.add(tuple(atual))       # adiciona o ponto atual como uma tupla ( , )
+            ultimo = atual.copy()      # e guarda em ultimo uma cópia do atual
 
     return s3
 
