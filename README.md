@@ -124,35 +124,23 @@ entrada.txt        saida.txt
 
 ## Casos de Teste
 
-Cada caso tem um par de arquivos em `testes/`: `<nome>_entrada.txt` e `<nome>_saida.txt` (saída esperada).
-
-- `01_exemplo`: exemplo do enunciado
-- `02_vazia`: entrada vazia
-- `03_um_edificio`: um único edifício
-- `04_separados`: edifícios separados
-- `05_sobreposicao_parcial`: sobreposição parcial
-- `06_contido`: um edifício inteiramente contido em outro
-- `07_mesma_altura`: edifícios de mesma altura
-- `08_extremidades_iguais`: começos e términos na mesma coordenada
-- `09_adjacentes`: um edifício começa onde outro termina, com alturas iguais e diferentes
-- `10_repetidos`: edifícios repetidos
-- `11_outra_ordem`: edifícios do exemplo em outra ordem, com a mesma saída esperada
+Cada caso tem um par de arquivos em `testes/`: `entrada<num>.txt` e `saida_esperada<num>.txt`.
 
 Para rodar todos os testes, a partir da pasta do projeto:
 
 ```bash
-python rodar_testes.py
+python testes.py
 ```
 
 Para rodar um caso isolado e gerar a imagem:
 
 ```bash
-python skyline.py testes/01_exemplo_entrada.txt saida.txt imagem.svg
+python skyline.py testes/entrada<num>.txt saida.txt imagem.svg
 ```
 
-Compare `saida.txt` com `testes/01_exemplo_saida.txt`. Os demais casos seguem o mesmo padrão.
+Compare `saida.txt` com `testes/saida_esperada.txt`.
 
-`rodar_testes.py` executa `skyline.py` em cada entrada e verifica:
+`testes.py` executa `skyline.py` em cada entrada e verifica:
 
 - $k$ igual ao número de pares e pares iguais aos esperados;
 - coordenadas $x$ estritamente crescentes, portanto sem repetição;
@@ -161,5 +149,4 @@ Compare `saida.txt` com `testes/01_exemplo_saida.txt`. Os demais casos seguem o 
 
 ## Uso de Ferramentas de Inteligência Artificial
 
-- **Claude (Anthropic):** revisão do código em relação ao enunciado, criação dos arquivos em `testes/` e do script `rodar_testes.py`, conferência das saídas e redação deste README.
-- **Outros usos (implementação, slides ou outras ferramentas):** `[PREENCHER: ferramenta e forma de uso, ou "nenhum"]`
+- **Claude e Gemini:** redação deste README.
