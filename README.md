@@ -84,7 +84,7 @@ A relação de recorrência resultante é:
 
 $$T(n) = 2T(n/2) + \Theta(n)$$
 
-Pelo Caso 2 do Teorema Mestre ($a = 2$, $b = 2$, $f(n) = \Theta(n) = \Theta(n^{\log_2 2})$), a complexidade assintótica de tempo no pior caso é:
+Pelo Caso 2 do Teorema Mestre, com $a = 2$, $b = 2$, expoente crítico $1$ e $f(n) = \Theta(n)$, a complexidade assintótica de tempo no pior caso é $\Theta(n \log n)$ (ou $O(n \log n)$, desconsiderando a geração do SVG).
 
 $$T(n) = \Theta(n \log n)$$
 
