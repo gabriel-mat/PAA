@@ -11,7 +11,6 @@ class Edificio:
     def __init__(self, e, h, d):
         self.e, self.h, self.d = e, h, d
 
-
 class Silhueta:
     def __init__(self):
         self.pares = []
@@ -21,28 +20,6 @@ class Silhueta:
 
     def qtd(self):
         return len(self.pares)
-
-
-def cmpReta(s1, s2, i, j):
-    if i >= s1.qtd():
-        return 1
-
-    if j >= s2.qtd():
-        return -1
-
-    if s1.pares[i][0] == s2.pares[j][0]:
-        if s1.pares[i][1] == s2.pares[j][1]:
-            return 0
-
-        if s1.pares[i][1] > s2.pares[j][1]:
-            return -1
-
-        return 1
-
-    if s1.pares[i][0] < s2.pares[j][0]:
-        return -1
-
-    return 1
 
 
 def skyline(edificios: list[Edificio]) -> Silhueta:
@@ -93,7 +70,7 @@ def unirSilhuetas(s1: Silhueta, s2: Silhueta) -> Silhueta:
             hs1 = s1.pares[i][1]
             i += 1
         elif(i >= s1.qtd() or s1.pares[i][0] > s2.pares[j][0]):
-            atual[0] = s2.pares[    ][0]
+            atual[0] = s2.pares[j][0]
             hs2 = s2.pares[j][1]
             j += 1
         else:
@@ -105,9 +82,9 @@ def unirSilhuetas(s1: Silhueta, s2: Silhueta) -> Silhueta:
 
         atual[1] = max(hs1, hs2)
 
-        
-        s3.add(atual.copy())
-        ultimo = atual.copy
+        if atual[1] != ultimo[1]:
+            s3.add(tuple(atual)) # adiciona o ponto atual como uma tupla ( , )
+            ultimo = atual.copy()
 
     return s3
 
