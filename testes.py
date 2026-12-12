@@ -1,6 +1,5 @@
 from skyline import skyline, Edificio
 
-
 testes = [
     # 0. Exemplo fornecido
     {
@@ -98,17 +97,57 @@ def ler_saida(arquivo):
             x, h = map(int, linha.split())
             pares.append((x, h))
 
-    return pares
+    return k, pares
+
+def verificar_silhueta(pares):
+    erros = []
+
+    # Verifica se as coordenadas x estão em ordem estritamente crescente
+    for i in range(1, len(pares)):
+        if pares[i][0] <= pares[i - 1][0]:
+            erros.append("Coordenadas x não estão em ordem crescente.")
+
+    # Verifica se não existem alturas consecutivas iguais
+    for i in range(1, len(pares)):
+        if pares[i][1] == pares[i - 1][1]:
+            erros.append("Existem pares consecutivos com a mesma altura.")
+
+    # Verifica as alturas inicial e final, quando a silhueta não é vazia
+    if pares:
+        if pares[0][1] <= 0:
+            erros.append("A primeira altura não é positiva.")
+
+        if pares[-1][1] != 0:
+            erros.append("A última altura não é zero.")
+
+    return erros
+
 
 for teste in testes:
     edificios = ler_edificios(teste["entrada"])
-    esperado = ler_saida(teste["saida_esperada"])
+    k_esperado, esperado = ler_saida(teste["saida_esperada"])
 
     resultado = skyline(edificios)
+    pares = resultado.pares
 
-    if resultado.pares == esperado:
-        print(f'{teste["nome"]}: OK')
-    else:
+    erros = verificar_silhueta(pares)
+
+    # Verifica a quantidade de pares
+    if len(pares) != k_esperado:
+        erros.append("Quantidade de pares diferente da esperada.")
+
+    # Verifica se os pares correspondem à saída esperada
+    if pares != esperado:
+        erros.append("Pares diferentes da saída esperada.")
+
+    if erros:
         print(f'{teste["nome"]}: FALHOU')
+
+        for erro in erros:
+            print(f"  - {erro}")
+
         print("Esperado:", esperado)
-        print("Obtido:  ", resultado.pares)
+        print("Obtido:  ", pares)
+
+    else:
+        print(f'{teste["nome"]}: OK')

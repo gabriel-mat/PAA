@@ -154,6 +154,23 @@ Para executar um caso isolado e também gerar a imagem:
 python skyline.py testes/entrada<num>.txt saida.txt imagem.svg
 ```
 
+Os testes contemplam os seguintes cenários:
+
+| Arquivo | Caso de teste | Descrição |
+|---|---|---|
+| `entrada.txt` | Exemplo fornecido | Conjunto de sete edifícios com diferentes alturas e sobreposições. |
+| `entrada1.txt` | Entrada vazia | Nenhum edifício. |
+| `entrada2.txt` | Um único edifício | Silhueta formada por apenas um edifício. |
+| `entrada3.txt` | Edifícios separados | Edifícios sem sobreposição e com espaços vazios entre eles. |
+| `entrada4.txt` | Sobreposição parcial | Edifícios que se sobrepõem parcialmente. |
+| `entrada5.txt` | Edifício contido em outro | Um edifício inteiramente encoberto por outro. |
+| `entrada6.txt` | Mesma altura | Edifícios sobrepostos com alturas iguais. |
+| `entrada7.txt` | Mesmo início ou mesmo fim | Edifícios que compartilham a coordenada inicial ou final. |
+| `entrada8.txt` | Começa onde outro termina | Edifícios consecutivos, sem intervalo entre eles. |
+| `entrada9.txt` | Edifícios repetidos | Presença de edifícios com características idênticas. |
+| `entrada10.txt` | Ordem embaralhada | Edifícios fornecidos em ordem aleatória. |
+| `entrada11.txt` | Ordem decrescente | Edifícios fornecidos em ordem decrescente de posição. |
+
 O conteúdo de `saida.txt` pode ser comparado com o de `testes/saida_esperada<num>.txt`.
 
 O arquivo `testes.py` executa `skyline.py` para cada entrada e verifica:
@@ -165,4 +182,11 @@ O arquivo `testes.py` executa `skyline.py` para cada entrada e verifica:
 
 ## Uso de Ferramentas de Inteligência Artificial
 
-**Claude e Gemini:** utilizados como ferramentas de apoio na revisão e organização do texto deste README, a partir de ideias, explicações e rascunhos elaborados pelo grupo. Também foram utilizados para auxiliar na geração dos valores de saída esperados dos casos de teste.
+Durante o desenvolvimento do trabalho, foram utilizadas ferramentas de Inteligência Artificial, como Claude, Gemini e ChatGpt, em algumas etapas:
+
+- apoio na revisão e organização do texto deste README, a partir de ideias, explicações e rascunhos elaborados pelo grupo;
+- elaboração das saídas esperadas dos casos de teste, de forma independente da implementação do algoritmo, permitindo utilizá-las como referência para a comparação dos resultados; 
+- esclarecimento de dúvidas conceituais e técnicas, principalmente relacionadas à geração da imagem SVG;
+- revisão e sugestões de melhorias em partes pontuais da implementação e dos testes automatizados.
+
+As ferramentas foram utilizadas apenas como recursos auxiliares durante o desenvolvimento. Todos os integrantes do grupo estudaram e compreenderam a solução implementada, sendo responsáveis pelas decisões e pelo resultado final do trabalho.
