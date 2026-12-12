@@ -96,13 +96,16 @@ A função `gerarSVG` é executada somente quando o terceiro argumento é inform
 
 ### Correção da combinação
 
-Suponha que `s1` e `s2` sejam silhuetas válidas, como ocorre nos casos base da recursão.
+Correção da combinação
+Suponha que s1 e s2 sejam silhuetas válidas, como ocorre nos casos base da recursão.
 
-**Invariante:** depois de processar uma coordenada $x$, `hs1` e `hs2` correspondem às alturas de `s1` e `s2` nessa coordenada, e `s3` representa corretamente a maior altura entre as duas silhuetas até esse ponto.
+**Invariante**: depois de processar uma coordenada x, hs1 e hs2 correspondem às alturas de s1 e s2 nessa coordenada, respectivamente, e s3 representa corretamente a silhueta resultante da união de s1 e s2 até as posições já processadas (i - 1 e j - 1).
 
-- **Inicialização:** antes de processar o primeiro ponto, as alturas das duas silhuetas são $0$.
-- **Manutenção:** a próxima coordenada $x$ escolhida é a menor que ainda não foi processada. Portanto, nenhuma das alturas muda entre a coordenada anterior e essa. Todas as mudanças que ocorrem em $x$ são aplicadas antes do cálculo de `max(hs1, hs2)`, que representa a altura correta da silhueta resultante nesse trecho.
-- **Término:** a varredura termina somente depois que todos os pontos das duas silhuetas foram processados.
+**- Inicialização:** antes de processar o primeiro ponto, as alturas de s1 e s2 são inicializadas com 0, pois, por definição, a altura de uma silhueta antes do seu primeiro ponto é zero. Além disso, s3 é inicializada como vazia, assim como os índices i e j são inicializados com 0. Portanto, como ainda não existem pontos processados, s3 representa corretamente a união das silhuetas até aquele momento, por vacuidade.
+
+**- Manutenção:** a cada iteração, escolhemos a menor coordenada x entre os próximos pontos ainda não processados de s1 e s2. Em seguida, atualizamos hs1 e hs2 com as respectivas alturas nessa coordenada. Calculamos então a altura resultante como max(hs1, hs2), garantindo que s3 represente a maior altura entre as duas silhuetas. Essa altura só é adicionada a s3 quando ocorre uma mudança em relação à altura anterior, evitando pontos desnecessários. Por fim, incrementamos i, j ou ambos, dependendo de quais silhuetas possuem um ponto na coordenada processada. Assim, o invariante permanece válido para a próxima iteração.
+
+**- Término:** a varredura termina somente depois que todos os pontos das duas silhuetas foram processados, ou seja, quando i = s1.qtd() e j = s2.qtd(). Portanto, pelo invariante, s3 representa corretamente a união completa de s1 e s2, garantindo a correção da combinação.
 
 Com isso, a silhueta resultante mantém as propriedades exigidas:
 
@@ -113,6 +116,29 @@ Com isso, a silhueta resultante mantém as propriedades exigidas:
 - **Início e fim:** o primeiro ponto de uma silhueta não vazia tem altura positiva. Depois de processar o último ponto, as duas alturas voltam a $0$.
 
 Como os casos base produzem silhuetas válidas e a combinação de duas silhuetas válidas também produz uma silhueta válida, o algoritmo está correto para qualquer quantidade de edifícios.
+
+### Correção da divisão e conquista
+
+Prova de corretude do algoritmo Skyline
+Vamos demonstrar por indução no número de edifícios que o algoritmo skyline retorna corretamente a silhueta formada pelo conjunto de edifícios recebido.
+
+**Caso base:**
+- n = 0: quando a lista está vazia, o algoritmo retorna uma silhueta vazia (Silhueta()), que representa corretamente a ausência de edifícios.
+- n = 1: quando existe apenas um edifício, o algoritmo chama silhuetaEdificio, que adiciona os dois pontos (e, h) e (d, 0) à silhueta. Esses pontos representam corretamente o contorno do único edifício.
+
+**Hipótese de indução:**
+
+Suponha que o algoritmo funcione corretamente para qualquer lista com menos de n edifícios, ou seja, que retorne a silhueta correta para esses subconjuntos.
+
+**Passo indutivo:**
+
+Considere uma lista com n > 1 edifícios. O algoritmo divide essa lista em dois subconjuntos, esq e dir, cada um contendo menos de n edifícios.
+
+Pela hipótese de indução, as chamadas recursivas skyline(esq) e skyline(dir) retornam corretamente as silhuetas de seus respectivos subconjuntos.
+
+Em seguida, o algoritmo chama unirSilhuetas(le, ld), que combina as duas silhuetas, escolhendo a maior altura em cada coordenada e eliminando pontos desnecessários.
+
+Como as duas silhuetas recebidas estão corretas e o algoritmo de combinação preserva corretamente o contorno superior, o resultado representa a união dos edifícios dos dois subconjuntos, ou seja, a silhueta correta de todos os n edifícios.
 
 ### Complexidade de Tempo
 
@@ -190,3 +216,5 @@ Durante o desenvolvimento do trabalho, foram utilizadas ferramentas de Inteligê
 - revisão e sugestões de melhorias em partes pontuais da implementação e dos testes automatizados.
 
 As ferramentas foram utilizadas apenas como recursos auxiliares durante o desenvolvimento. Todos os integrantes do grupo estudaram e compreenderam a solução implementada, sendo responsáveis pelas decisões e pelo resultado final do trabalho.
+
+
