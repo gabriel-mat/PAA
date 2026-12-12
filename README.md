@@ -115,8 +115,6 @@ Com isso, a silhueta resultante mantém as propriedades exigidas:
 - **Extremidades coincidentes:** quando uma silhueta termina e outra começa na mesma coordenada, as duas mudanças são aplicadas antes do cálculo da altura. Assim, não é criado um ponto incorreto com altura $0$.
 - **Início e fim:** o primeiro ponto de uma silhueta não vazia tem altura positiva. Depois de processar o último ponto, as duas alturas voltam a $0$.
 
-Como os casos base produzem silhuetas válidas e a combinação de duas silhuetas válidas também produz uma silhueta válida, o algoritmo está correto para qualquer quantidade de edifícios.
-
 ### Correção da divisão e conquista
 
 Prova de corretude do algoritmo Skyline
