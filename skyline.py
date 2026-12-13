@@ -2,6 +2,8 @@
 Gabriel Mateus Souza - RA 832254
 Letícia Ramos Fernandes - RA 834748
 Otávio Inácio de Oliveira - RA 831718
+
+Link do vídeo: https://photos.google.com/share/AF1QipPRULOFWRpcY3BFU_KnAR4xNsBNXgDTXUpOZK0NHPUNQDq6u99qYm-BSrMuSLLPRA?pli=1&key=dnJrN2JneF9qSXJHVjltRnJtcGlLSHdiUFVWdkpR
 """
 
 import sys
